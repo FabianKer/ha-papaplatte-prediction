@@ -1,0 +1,88 @@
+{
+  "conditions": {
+    "live_now_off": {
+      "description": "Checks whether Papaplatte is not live right now.",
+      "name": "Is currently offline"
+    },
+    "live_now_on": {
+      "description": "Checks whether Papaplatte is live right now.",
+      "name": "Is currently live"
+    },
+    "live_today_off": {
+      "description": "Checks whether no live stream is predicted for today.",
+      "name": "Will not be live today"
+    },
+    "live_today_on": {
+      "description": "Checks whether a live stream is predicted for today.",
+      "name": "Will be live today"
+    },
+    "was_live_today_off": {
+      "description": "Checks whether Papaplatte has not streamed yet today.",
+      "name": "Was not live today"
+    },
+    "was_live_today_on": {
+      "description": "Checks whether Papaplatte has already streamed today.",
+      "name": "Was live today"
+    }
+  },
+  "config": {
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]"
+    },
+    "error": {
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    },
+    "step": {
+      "user": {
+        "description": "Fetch live stream predictions for Papaplatte from kommtkevinonline.de."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "live_now": {
+        "name": "Currently live",
+        "state": {
+          "off": "Offline",
+          "on": "Live"
+        }
+      },
+      "live_today": {
+        "name": "Will be live today",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        },
+        "state_attributes": {
+          "event_type": {
+            "name": "Event type"
+          }
+        }
+      },
+      "was_live_today": {
+        "name": "Was live today",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        },
+        "state_attributes": {
+          "event_type": {
+            "name": "Event type"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_live": {
+        "name": "Next live date"
+      }
+    }
+  },
+  "triggers": {
+    "live_started": {
+      "description": "Triggers when Papaplatte comes online.",
+      "name": "Stream went live"
+    }
+  }
+}

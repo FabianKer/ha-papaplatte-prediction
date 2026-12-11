@@ -1,0 +1,27 @@
+{
+  "conditions": {
+    "live_now_off": {
+      "condition": "mdi:video-off"
+    },
+    "live_now_on": {
+      "condition": "mdi:video"
+    },
+    "live_today_off": {
+      "condition": "mdi:calendar-remove"
+    },
+    "live_today_on": {
+      "condition": "mdi:calendar-check"
+    },
+    "was_live_today_off": {
+      "condition": "mdi:calendar-remove"
+    },
+    "was_live_today_on": {
+      "condition": "mdi:calendar-check"
+    }
+  },
+  "triggers": {
+    "live_started": {
+      "trigger": "mdi:video-wireless"
+    }
+  }
+}

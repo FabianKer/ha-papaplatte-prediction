@@ -1,0 +1,5 @@
+live_started:
+  target:
+    entity:
+      integration: ha_papaplatte_prediction
+      domain: binary_sensor

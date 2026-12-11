@@ -1,0 +1,20 @@
+{
+  "domain": "ha_papaplatte_prediction",
+  "name": "Kommt Kevin Online?",
+  "categories": [
+    "diy_makers.web_data_connectors"
+  ],
+  "codeowners": [
+    "@FabianKer"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/FabianKer/ha_papaplatte_prediction",
+  "homekit": {},
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "ssdp": [],
+  "zeroconf": [],
+  "version": "0.1.0"
+}

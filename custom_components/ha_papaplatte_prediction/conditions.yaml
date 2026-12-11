@@ -1,0 +1,30 @@
+live_now_off:
+  target:
+    entity:
+      integration: ha_papaplatte_prediction
+      domain: binary_sensor
+live_now_on:
+  target:
+    entity:
+      integration: ha_papaplatte_prediction
+      domain: binary_sensor
+was_live_today_off:
+  target:
+    entity:
+      integration: ha_papaplatte_prediction
+      domain: binary_sensor
+was_live_today_on:
+  target:
+    entity:
+      integration: ha_papaplatte_prediction
+      domain: binary_sensor
+live_today_off:
+  target:
+    entity:
+      integration: ha_papaplatte_prediction
+      domain: binary_sensor
+live_today_on:
+  target:
+    entity:
+      integration: ha_papaplatte_prediction
+      domain: binary_sensor
