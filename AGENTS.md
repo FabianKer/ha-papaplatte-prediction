@@ -22,3 +22,7 @@ live-stream predictions as Home Assistant entities, triggers, and conditions.
 - `triggers.yaml` / `conditions.yaml` — required by hassfest when trigger.py /
   condition.py exist; both use a target entity filter on this domain.
 - Triggers/conditions only register while a config entry is loaded.
+
+## Gotchyas
+
+- The repo name is "FabianKer/ha-papaplatte-prediction", delimited with dashes ("-") NOT underscores ("_")
