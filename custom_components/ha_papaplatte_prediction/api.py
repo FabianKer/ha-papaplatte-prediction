@@ -24,8 +24,8 @@ class Prediction:
 class Predictions:
     """Prediction for today and for the next live stream."""
 
-    today: Prediction
-    next_live: Prediction
+    today: Prediction | None
+    next_live: Prediction | None
     has_streamed_today: bool
 
 
@@ -56,8 +56,16 @@ class PapaplatteApi:
             response.raise_for_status()
             data: dict[str, Any] = await response.json()
         return Predictions(
-            today=_parse_prediction(data["prediction"]),
-            next_live=_parse_prediction(data["nextLivePrediction"]),
+            today=(
+                _parse_prediction(data["prediction"])
+                if data["prediction"] is not None
+                else None
+            ),
+            next_live=(
+                _parse_prediction(data["nextLivePrediction"])
+                if data["nextLivePrediction"] is not None
+                else None
+            ),
             has_streamed_today=data["hasStreamedToday"],
         )
 

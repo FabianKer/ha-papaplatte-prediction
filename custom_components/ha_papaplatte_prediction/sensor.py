@@ -24,7 +24,7 @@ from .coordinator import PapaplatteConfigEntry, PapaplattePredictionsCoordinator
 class PapaplatteSensorEntityDescription(SensorEntityDescription):
     """Describes a Kommt Kevin Online? sensor."""
 
-    value_fn: Callable[[Predictions], datetime]
+    value_fn: Callable[[Predictions], datetime | None]
 
 
 SENSORS: tuple[PapaplatteSensorEntityDescription, ...] = (
@@ -32,7 +32,9 @@ SENSORS: tuple[PapaplatteSensorEntityDescription, ...] = (
         key="next_live",
         translation_key="next_live",
         device_class=SensorDeviceClass.TIMESTAMP,
-        value_fn=lambda predictions: predictions.next_live.date,
+        value_fn=lambda predictions: (
+            predictions.next_live.date if predictions.next_live is not None else None
+        ),
     ),
 )
 
@@ -74,6 +76,6 @@ class PapaplatteSensor(
 
     @property
     @override
-    def native_value(self) -> datetime:
-        """Return the predicted date of the next live stream."""
+    def native_value(self) -> datetime | None:
+        """Return the predicted date of the next live stream, or None if unknown."""
         return self.entity_description.value_fn(self.coordinator.data)

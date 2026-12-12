@@ -26,7 +26,7 @@ from .coordinator import (
 class PapaplatteBinarySensorEntityDescription(BinarySensorEntityDescription):
     """Describes a predictions-based Kommt Kevin Online? binary sensor."""
 
-    is_on_fn: Callable[[Predictions], bool]
+    is_on_fn: Callable[[Predictions], bool | None]
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -40,7 +40,11 @@ PREDICTION_BINARY_SENSORS: tuple[PapaplatteBinarySensorEntityDescription, ...] =
     PapaplatteBinarySensorEntityDescription(
         key="live_today",
         translation_key="live_today",
-        is_on_fn=lambda predictions: predictions.today.event_type == EVENT_TYPE_LIVE,
+        is_on_fn=lambda predictions: (
+            None
+            if predictions.today is None
+            else predictions.today.event_type == EVENT_TYPE_LIVE
+        ),
     ),
     PapaplatteBinarySensorEntityDescription(
         key="was_live_today",
@@ -101,15 +105,16 @@ class PapaplatteBinarySensor(
 
     @property
     @override
-    def is_on(self) -> bool:
-        """Return the state of the sensor."""
+    def is_on(self) -> bool | None:
+        """Return the state of the sensor, or None if there is no prediction."""
         return self.entity_description.is_on_fn(self.coordinator.data)
 
     @property
     @override
-    def extra_state_attributes(self) -> dict[str, str]:
+    def extra_state_attributes(self) -> dict[str, str | None]:
         """Expose the raw event type so values other than live/offday stay visible."""
-        return {"event_type": self.coordinator.data.today.event_type}
+        today = self.coordinator.data.today
+        return {"event_type": today.event_type if today is not None else None}
 
 
 class PapaplatteLiveNowBinarySensor(
