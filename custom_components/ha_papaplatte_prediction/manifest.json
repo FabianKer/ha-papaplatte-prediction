@@ -10,6 +10,7 @@
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/FabianKer/ha_papaplatte_prediction",
+  "issue_tracker": "https://github.com/FabianKer/ha_papaplatte_prediction/issues",
   "homekit": {},
   "integration_type": "service",
   "iot_class": "cloud_polling",
