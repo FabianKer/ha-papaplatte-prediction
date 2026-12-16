@@ -9,12 +9,13 @@
   ],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/FabianKer/ha_papaplatte_prediction",
+  "documentation": "https://github.com/FabianKer/ha-papaplatte-prediction",
+  "issue_tracker": "https://github.com/FabianKer/ha-papaplatte-prediction/issues",
   "homekit": {},
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "requirements": [],
   "ssdp": [],
   "zeroconf": [],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
